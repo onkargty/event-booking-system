@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "Event Booking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://localhost:8080/api"},
+    {"key":"token","value":""}
+  ],
+  "item": [
+    {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/register","body":{"mode":"raw","raw":"{\"name\":\"Postman User\",\"email\":\"postman@example.com\",\"password\":\"user123\"}"}}},
+    {"name":"Login Admin","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/login","body":{"mode":"raw","raw":"{\"email\":\"admin@eventbooking.com\",\"password\":\"admin123\"}"}}},
+    {"name":"List Events","request":{"method":"GET","url":"{{baseUrl}}/events"}},
+    {"name":"Event Details","request":{"method":"GET","url":"{{baseUrl}}/events/1"}},
+    {"name":"Create Booking","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/bookings/events/1","body":{"mode":"raw","raw":"{\"quantity\":2}"}}},
+    {"name":"My Bookings","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/bookings/my"}},
+    {"name":"Cancel Booking","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/bookings/1/cancel"}},
+    {"name":"Admin Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/dashboard"}},
+    {"name":"Admin Create Event","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/admin/events","body":{"mode":"raw","raw":"{\"name\":\"Internship Meetup\",\"description\":\"Community meetup\",\"venue\":\"Pune\",\"eventDate\":\"2027-01-01T10:00:00\",\"capacity\":100,\"ticketPrice\":499,\"categoryId\":4,\"imageUrl\":\"\",\"active\":true}"}}}
+  ]
+}
