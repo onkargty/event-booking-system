@@ -13,14 +13,16 @@ A complete full-stack internship project built with React and Spring Boot.
 
 ## Run
 
-On Windows, the easiest option is to double-click `start.bat`.
+Requirements: Java 21, Apache Maven, and Node.js (including npm). On Windows,
+double-click `start.bat`; it uses the optional local Maven distribution if
+present, otherwise it uses Maven on `PATH`.
 
 ### Backend
 
 1. Run with the H2 development profile (the demo accounts are only seeded in H2/dev):
    ```bash
    cd backend
-   ..\.tools\maven\maven-3.10.3\bin\mvn.cmd spring-boot:run -Dspring-boot.run.profiles=h2
+   mvn spring-boot:run -Dspring-boot.run.profiles=h2
    ```
    API: `http://localhost:8080`
    Swagger: `http://localhost:8080/swagger-ui/index.html`
@@ -91,8 +93,8 @@ When no profile is explicitly configured, the backend defaults to the H2 local-d
 
 ```bash
 cd backend
-..\.tools\maven\maven-3.10.3\bin\mvn.cmd package
+mvn package
 java -jar target/event-booking-system-postgresql.jar --spring.profiles.active=h2
 ```
 
-H2 uses an in-memory database; data is cleared when the backend restarts. Run backend API integration tests with `..\.tools\maven\maven-3.10.3\bin\mvn.cmd test` from `backend`.
+H2 uses an in-memory database; data is cleared when the backend restarts. Run backend API integration tests with `mvn test` from `backend`.
